@@ -5,6 +5,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.2.1] — 2026-12-28
+
+### Fixed
+- Two `-Wreorder` compiler warnings in every sketch that uses the library: the constructor set its members in a
+  different order than the class declares them. The constructor now sets only the members without a default in the
+  header; all start values are unchanged.
+- `@version` in the `.h` / `.cpp` file headers said 1.0.0.
+- `'EEPROM' defined but not used` warning in sketches: `<EEPROM.h>` is now included only by the library `.cpp`.
+  A sketch that uses EEPROM itself includes `<EEPROM.h>` (as before).
+
+### Changed
+- `ADS1115_MAX_SAMPLES` (25) and `ADS1115_MAX_AVG` (10) are now `#ifndef`-guarded, so a project can change the buffer
+  sizes with `build_flags` (e.g. `-DADS1115_MAX_AVG=5`). Default sizes are unchanged.
+
+---
+
 ## [1.2.0] — 2026-09-18
 
 ### Added

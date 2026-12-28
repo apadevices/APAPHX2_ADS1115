@@ -1,7 +1,7 @@
 /**
  * @file APAPHX2_ADS1115.cpp
  * @brief ADS1115 16-bit ADC Library for pH and RX/ORP Measurements
- * @version 1.0.0
+ * @version 1.2.1
  * @author APADevices [@kecup]
  *
  * Implementation — Phase 1: ADC core layer
@@ -27,6 +27,7 @@
  */
 
 #include "APAPHX2_ADS1115.h"
+#include <EEPROM.h>   // only here: in the header it warned "defined but not used" in sketches
 
 
 
@@ -43,25 +44,8 @@ ADS1115_PHX::ADS1115_PHX(SensorType type,
       _alertPin(alertPin),
       _eepromBase(eepromBase),
       _gain(ADS1115_GAIN_1),          // subclass constructor overrides this
-      _dataRate(ADS1115_DR_128),      // default 128 SPS ~7.8ms/conversion
-      _state(PHXState::IDLE),
-      _lastError(PHXError::NONE),
-      _readingComplete(false),
-      _lastReading(0.0f),
-      _lastRawMV(0.0f),
-      _sampleIndex(0),
-      _lastSampleTime(0),
-      _avgWindow(1),
-      _avgIndex(0),
-      _avgFilled(0),
-      _avgReady(false),
-      _waitingForDelay(false),
-      _tempCompEnabled(false),
-      _temperature(25.0f),
-      _debugEnabled(false),
-      _debugStream(nullptr),
-      _messageCallback(nullptr),
-      _tickCallback(nullptr)
+      _dataRate(ADS1115_DR_128)       // default 128 SPS ~7.8ms/conversion
+      // Every other member starts from its default in the class declaration (header).
 {
     // Fixed buffers zeroed by C runtime on AVR (global objects).
     // begin() performs explicit clear — no redundant memset here.

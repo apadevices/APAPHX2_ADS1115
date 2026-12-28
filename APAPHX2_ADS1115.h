@@ -1,7 +1,7 @@
 /**
  * @file APAPHX2_ADS1115.h
  * @brief ADS1115 16-bit ADC Library for pH and RX/ORP Measurements
- * @version 1.0.0
+ * @version 1.2.1
  * @author APADevices [@kecup]
  *
  * Dedicated library for the ADS1115 ADC, optimized for APADevices PHX v2 board.
@@ -79,7 +79,6 @@
 
 #include <Arduino.h>
 #include <Wire.h>
-#include <EEPROM.h>
 
 // ============================================================
 // Debug system — compile-time gate
@@ -111,9 +110,15 @@
 // ============================================================
 // Buffer sizes — fixed, AVR safe, no heap after begin()
 // ============================================================
+// Override with build_flags (e.g. -DADS1115_MAX_AVG=5), never with a #define in the sketch:
+// the library .cpp is compiled without it.
+#ifndef ADS1115_MAX_SAMPLES
 #define ADS1115_MAX_SAMPLES     25    ///< Hard cap on samples per reading cycle
                                       ///< Recommended default: 10 samples @ 128SPS = ~78ms/cycle
+#endif
+#ifndef ADS1115_MAX_AVG
 #define ADS1115_MAX_AVG         10    ///< Rolling average ring buffer max window size
+#endif
 
 // ============================================================
 // Calibration constants
